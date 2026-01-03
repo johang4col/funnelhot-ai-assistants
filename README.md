@@ -40,7 +40,7 @@ src/
 
 ## Stack
 
-Next.js 15, TypeScript, Zustand, Zod, React Hook Form, shadcn/ui, Tailwind
+Next.js 16, React 19, TypeScript, Zustand 5, Zod 3, React Hook Form, shadcn/ui, Tailwind CSS
 
 ## Tiempo
 
