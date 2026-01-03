@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Funnelhot - Gestión de Asistentes IA
 
-## Getting Started
+Prueba técnica para Funnelhot. Módulo para crear, editar, eliminar y entrenar asistentes de IA.
 
-First, run the development server:
+## Cómo correr el proyecto
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abrir http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Qué implementé
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Listado de asistentes con tarjetas
+- Modal de creación/edición en 2 pasos con validaciones
+- Página de entrenamiento con chat simulado (respuestas con delay)
+- Persistencia en localStorage
+- Diseño responsive
 
-## Learn More
+## Decisiones técnicas
 
-To learn more about Next.js, take a look at the following resources:
+- **Zustand** para estado global porque es más limpio que Context y tiene persistencia built-in
+- **Zod v3** porque la v4 tiene bugs con react-hook-form todavía
+- **shadcn/ui** para los componentes de UI
+- **Ruta /assistant/[id]** en vez de /[id] para no tener conflictos con otras rutas a futuro
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Estructura
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+├── app/                 # Páginas (home y entrenamiento)
+├── components/          # UI components
+├── stores/              # Zustand stores
+├── schemas/             # Validaciones Zod
+├── types/               # TypeScript types
+└── lib/                 # Utilidades
+```
 
-## Deploy on Vercel
+## Stack
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Next.js 15, TypeScript, Zustand, Zod, React Hook Form, shadcn/ui, Tailwind
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Tiempo
+
+Aproximadamente 10-14 horas, incluyendo investigación de arquitectura y debugging de compatibilidad entre librerías.
